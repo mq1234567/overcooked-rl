@@ -49,7 +49,9 @@ Each run writes, per seed, to `results/checkpoints/`:
 
 **Config:** `configs/baseline_ippo_cramped_room.yaml` (LR 2.5e-4, 16 envs, 128 steps, 5M timesteps, seed 30).
 
-**Result:** _TODO after the Kaggle run_: final mean episode return = **___** (≈ ___ soups per 400-step episode), wall-clock ___ min on a T4. W&B run: ___
+**Result (1 seed, Kaggle T4):** final mean episode return = **240**, i.e. **12 soups per 400-step episode**. Training took **~2 minutes** (116 s) for 5M steps. The return passes 230 by ~1M steps and stays at 240 from ~2.5M steps on, after the shaped reward has fully faded out, so the agents learned the real task rather than only the helper reward. [W&B run](https://forge.coreweave.com/wandb/mqxia003-ucl/overcooked-rl/runs/im1ctscz)
+
+Caveat: this is **self-play** (the agent cooks with a copy of itself). The interesting question for Step 3 is how much of that 240 survives with a partner it never trained with.
 
 ![baseline curve](results/baseline_curve.png)
 
