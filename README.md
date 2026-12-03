@@ -31,7 +31,7 @@ Any config key can be overridden on the command line as `KEY=VALUE` (hydra).
 
 ## GPU runs (Kaggle)
 
-Open `notebooks/kaggle_baseline.ipynb` on Kaggle (File → Import Notebook → GitHub), set Accelerator = GPU T4, Internet = On, add the secret `WANDB_API_KEY`, set `GITHUB_USER` in cell 1, then Save Version → Save & Run All. The notebook pulls this repo, installs the CUDA build of JAX, trains, and logs to the W&B project `overcooked-rl`.
+Open `notebooks/kaggle_baseline.ipynb` on Kaggle (File → Import Notebook → GitHub), set Accelerator = GPU T4, Internet = On, add the secret `WANDB_API_KEY`, then Save Version → Save & Run All. The notebook pulls this repo, installs the CUDA build of JAX, trains, and logs to the W&B project `overcooked-rl`.
 
 ## Saved agents
 

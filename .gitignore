@@ -12,3 +12,8 @@ reward.png
 
 # trained weights are large; keep them out of git (configs/curves stay in)
 results/checkpoints/*.msgpack
+
+# secrets: never commit
+keys.txt
+*.key
+.env
