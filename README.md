@@ -8,7 +8,7 @@ Training AI agents to cook together in Overcooked (2-player kitchen game), using
 ## Repo layout
 
 ```
-train/      training code (train/baseline_ippo_ff_overcooked.py = vendored JaxMARL baseline)
+train/      training code: ppo.py = my own PPO (Step 2), baseline_ippo_ff_overcooked.py = vendored JaxMARL baseline
 eval/       smoke test, checkpoint loading, later: pairing agents and scoring
 configs/    settings for each run (hydra yaml)
 results/    saved scores and plots; results/checkpoints/ holds trained agents (not in git)

@@ -1,0 +1,28 @@
+# Settings for train/ppo.py (my own PPO).
+# Same hyperparameters as configs/baseline_ippo_cramped_room.yaml, so the curves should match.
+# Override any key from the command line, e.g.
+#   python train/ppo.py configs/ppo_cramped_room.yaml TOTAL_TIMESTEPS=20000 WANDB_MODE=disabled
+
+LAYOUT: cramped_room
+SEEDS: [30]                    # one full training run per seed
+
+TOTAL_TIMESTEPS: 5000000       # env steps per game x number of games, summed over training
+NUM_ENVS: 16                   # games played in parallel
+NUM_STEPS: 128                 # steps collected per game before each update
+UPDATE_EPOCHS: 4               # passes over each rollout
+NUM_MINIBATCHES: 4             # minibatches per pass
+
+LR: 0.00025
+ANNEAL_LR: true                # learning rate decays linearly to 0
+MAX_GRAD_NORM: 0.5
+GAMMA: 0.99
+GAE_LAMBDA: 0.95
+CLIP_EPS: 0.2
+ENT_COEF: 0.01
+VF_COEF: 0.5
+REW_SHAPING_HORIZON: 2500000   # shaped reward weight goes 1 -> 0 over this many env steps
+
+ACTIVATION: tanh
+
+PROJECT: overcooked-rl         # W&B project
+WANDB_MODE: online             # online / offline / disabled

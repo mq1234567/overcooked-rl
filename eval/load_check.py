@@ -24,9 +24,10 @@ from baseline_ippo_ff_overcooked import ActorCritic  # noqa: E402
 def main(ckpt_path: str, seed: int = 0):
     ckpt_path = Path(ckpt_path)
     config = yaml.safe_load(ckpt_path.with_suffix(".yaml").read_text())
-    layout = config["ENV_KWARGS"]["layout"]
+    # baseline yaml stores ENV_KWARGS.layout, train/ppo.py stores LAYOUT
+    layout = config["LAYOUT"] if "LAYOUT" in config else config["ENV_KWARGS"]["layout"]
 
-    env = jaxmarl.make(config["ENV_NAME"], layout=overcooked_layouts[layout])
+    env = jaxmarl.make("overcooked", layout=overcooked_layouts[layout])
     network = ActorCritic(env.action_space(env.agents[0]).n, activation=config["ACTIVATION"])
 
     # from_bytes needs a "template" pytree with the right structure, so init a fresh network first
